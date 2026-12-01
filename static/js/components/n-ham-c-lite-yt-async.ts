@@ -24,7 +24,7 @@ class LiteYTEmbed {
       }
 
       this.videoID = encodeURIComponent(params.videoid);
-      this.videoParams = params.videoparams;
+      this.videoParams = e.getAttribute('videoparams') ?? '';
       this.preconnected = false;
 
       this.setup();
@@ -33,11 +33,9 @@ class LiteYTEmbed {
   requiredAttributes(e: HTMLElement): reqAttribs|null {
     const attributes = [
       'videoid',
-      'videoparams',
     ];
     const params: reqAttribs = {
       videoid: '',
-      videoparams: '',
     };
     for (const a of attributes) {
       const attr = e.getAttribute(a);
@@ -117,5 +115,4 @@ OnLoad(function() {
 
 interface reqAttribs {
   videoid: string;
-  videoparams: string;
 }

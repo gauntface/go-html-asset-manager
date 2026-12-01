@@ -20,7 +20,7 @@ clean:
 	rm -rf ./bin ./vendor Gopkg.lock ./embedassets/assets
 
 gomodget:
-	go get -v all
+	go mod download
 
 format:
 	go fmt ./...
